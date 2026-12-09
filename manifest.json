@@ -1,0 +1,20 @@
+{
+  "name": "RANAH CCTV PROJECT SYSTEM",
+  "short_name": "Ranah CCTV",
+  "description": "Manajemen proyek CCTV Ranah CCTV Bukittinggi",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f3f6fb",
+  "theme_color": "#101d35",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
