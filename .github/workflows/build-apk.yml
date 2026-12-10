@@ -68,8 +68,16 @@ jobs:
           svg = open('icon.svg', encoding='utf-8').read()
           for density, size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
               data = cairosvg.svg2png(bytestring=svg.encode(), output_width=size, output_height=size)
-              Image.open(BytesIO(data)).save(f'android/app/src/main/res/mipmap-{density}/ic_launcher.png')
-          cairosvg.svg2png(bytestring=svg.encode(), write_to='android/app/src/main/res/drawable/ic_launcher_foreground.png', output_width=432, output_height=432)
+              image = Image.open(BytesIO(data)).convert('RGBA')
+              image.save(f'android/app/src/main/res/mipmap-{density}/ic_launcher.png')
+              image.save(f'android/app/src/main/res/mipmap-{density}/ic_launcher_round.png')
+          # Adaptive icons need the complete supplied logo inside Android's safe zone.
+          data = cairosvg.svg2png(bytestring=svg.encode(), output_width=432, output_height=432)
+          source = Image.open(BytesIO(data)).convert('RGBA')
+          foreground = Image.new('RGBA', (432, 432), (0, 0, 0, 0))
+          source.thumbnail((288, 288), Image.Resampling.LANCZOS)
+          foreground.alpha_composite(source, ((432-source.width)//2, (432-source.height)//2))
+          foreground.save('android/app/src/main/res/drawable/ic_launcher_foreground.png')
           PY
           cat > android/app/src/main/res/values/ic_launcher_background.xml <<'EOF'
           <resources><color name="ic_launcher_background">#192F55</color></resources>
