@@ -81,6 +81,10 @@ jobs:
           source.thumbnail((288, 288), Image.Resampling.LANCZOS)
           foreground.alpha_composite(source, ((432-source.width)//2, (432-source.height)//2))
           foreground.save('android/app/src/main/res/drawable/ic_launcher_foreground.png')
+          # App-level anydpi resource overrides the stale Capacitor robot vector in merged APK resources.
+          import os
+          os.makedirs('android/app/src/main/res/drawable-anydpi-v24', exist_ok=True)
+          foreground.save('android/app/src/main/res/drawable-anydpi-v24/ic_launcher_foreground.png')
           PY
           cat > android/app/src/main/res/values/ic_launcher_background.xml <<'EOF'
           <resources><color name="ic_launcher_background">#192F55</color></resources>
