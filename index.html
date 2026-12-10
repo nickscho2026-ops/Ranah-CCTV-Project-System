@@ -78,6 +78,30 @@
 .quotationTerms li{padding:2px 0;line-height:1.5}
 @media(max-width:620px){.quotationTerms{padding:10px;font-size:11px}}
 @media print{.quotationTerms{background:#f8fafd!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Perbaikan khusus layar smartphone - Kalkulator RAB */
+@media(max-width:620px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  .app,.main,.content,#view{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+  .content{padding:12px}
+  #view>.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;min-width:0}
+  #view>.grid2>.panel{width:100%;min-width:0;padding:15px 13px}
+  #view .formgrid{grid-template-columns:minmax(0,1fr);min-width:0}
+  #view .field,#view .field input,#view .field select{min-width:0;width:100%;max-width:100%}
+  #rabItems{width:100%;min-width:0}
+  #rabItems>.formgrid{grid-template-columns:minmax(0,1fr) 64px 32px!important;gap:7px!important;width:100%;min-width:0}
+  #rabItems .field{min-width:0}
+  #rabItems select,#rabItems input{width:100%;min-width:0;padding:10px 7px;font-size:13px}
+  #rabItems .btn{width:32px;padding:8px 0}
+  #rabSummary{width:100%;min-width:0;overflow:hidden;text-align:left;overflow-wrap:anywhere}
+  #rabSummary table{width:100%;min-width:0;table-layout:fixed}
+  #rabSummary th,#rabSummary td{padding:9px 5px;font-size:12px;overflow-wrap:anywhere}
+  #rabSummary td:last-child{text-align:right}
+  #rabSummary p{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0;font-size:13px}
+  #rabSummary h2{font-size:23px;text-align:right;overflow-wrap:anywhere}
+  #rabSummary small{display:block;line-height:1.6;overflow-wrap:anywhere}
+  #view>.grid2>.panel>.btn{width:100%;white-space:normal}
+}
 </style></head><body><div class="app"><aside class="side" id="sidebar"><div class="brand"><div class="logo">R</div><div><b>RANAH CCTV</b><small>PROJECT SYSTEM</small></div></div><nav class="nav" id="nav">
 <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="produk">▣ &nbsp; Database Produk</button><button data-page="rab">▤ &nbsp; Kalkulator RAB</button><button data-page="proyek">▰ &nbsp; Proyek</button><button data-page="dokumen">▧ &nbsp; Penawaran & Invoice</button><button data-page="laporan">▥ &nbsp; Laporan Keuntungan</button><button data-page="backup">⚙ &nbsp; Pengaturan & Backup</button></nav></aside><main class="main"><header class="top"><div><button class="mobilemenu" onclick="toggleMenu()">☰</button><strong id="topTitle">Dashboard</strong></div><span>Admin · Ranah CCTV Bukittinggi</span></header><section class="content" id="view"></section></main></div>
 <div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle"></h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
