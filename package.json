@@ -1,0 +1,17 @@
+{
+  "name": "ranah-cctv-project-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikasi offline manajemen proyek Ranah CCTV Bukittinggi",
+  "scripts": {
+    "android:prepare": "mkdir -p www && cp index.html manifest.json sw.js icon.svg www/ && cap sync android",
+    "android:build": "cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.1",
+    "@capacitor/core": "6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.1"
+  }
+}
