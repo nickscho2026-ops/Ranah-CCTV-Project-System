@@ -6,6 +6,7 @@ on:
     branches: [main, rebuild-from-scratch]
     paths:
       - 'index.html'
+      - 'printer-entry.js'
       - 'manifest.json'
       - 'sw.js'
       - 'icon.svg'
