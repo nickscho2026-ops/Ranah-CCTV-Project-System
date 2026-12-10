@@ -3,7 +3,7 @@ name: Build APK Android Offline
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, rebuild-from-scratch]
     paths:
       - 'index.html'
       - 'manifest.json'
