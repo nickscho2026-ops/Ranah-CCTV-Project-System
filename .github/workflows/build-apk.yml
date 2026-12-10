@@ -35,6 +35,9 @@ jobs:
       - name: Siapkan Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Instal Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
       - name: Instal dependensi
         run: npm install --no-audit --no-fund
 
