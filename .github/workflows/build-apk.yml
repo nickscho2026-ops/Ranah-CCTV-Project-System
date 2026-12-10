@@ -73,11 +73,19 @@ jobs:
           if not match:
               raise SystemExit("Logo image data not found in icon.svg")
           source = Image.open(BytesIO(base64.b64decode(match.group(1)))).convert('RGBA')
-          # Use the complete supplied logo image directly; do not rasterize its SVG wrapper.
-          side = min(source.width, source.height)
-          left = (source.width - side) // 2
-          top = (source.height - side) // 2
-          source = source.crop((left, top, left + side, top + side))
+          # Trim the dark outer padding so the supplied rounded-square logo fills the launcher icon.
+          import numpy as np
+          pixels = np.asarray(source.convert('RGB'))
+          mask = (pixels[:,:,2] > 55) & ((pixels[:,:,2].astype('int16') - pixels[:,:,0].astype('int16')) > 20)
+          ys, xs = np.where(mask)
+          if len(xs) == 0:
+              raise SystemExit("Could not detect logo bounds")
+          left, right = int(xs.min()), int(xs.max()) + 1
+          top, bottom = int(ys.min()), int(ys.max()) + 1
+          side = min(right-left, bottom-top)
+          cx, cy = (left+right)//2, (top+bottom)//2
+          left, top = cx-side//2, cy-side//2
+          source = source.crop((left, top, left+side, top+side))
           for density, size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
               icon = source.resize((size, size), Image.Resampling.LANCZOS)
               icon.save(f'android/app/src/main/res/mipmap-{density}/ic_launcher.png')
