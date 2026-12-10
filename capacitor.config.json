@@ -1,0 +1,9 @@
+{
+  "appId": "id.ranahcctv.projectsystem",
+  "appName": "RANAH CCTV PROJECT SYSTEM",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
