@@ -14,6 +14,9 @@ on:
       - 'capacitor.config.json'
       - '.github/workflows/build-apk.yml'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -62,3 +65,16 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Terbitkan APK ke GitHub Releases
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-v1.0.0-${{ github.run_number }}
+          name: RANAH CCTV PROJECT SYSTEM APK v1.0.0 (Build ${{ github.run_number }})
+          body: |
+            APK Android untuk RANAH CCTV PROJECT SYSTEM.
+            Dibangun otomatis dari branch main.
+            Tipe: Debug APK untuk instalasi dan uji coba Android.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          fail_on_unmatched_files: true
