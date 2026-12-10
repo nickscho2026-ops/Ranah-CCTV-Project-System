@@ -37,7 +37,7 @@ window.RanahSecurity = {
     return NativeBiometric.verifyIdentity({
       reason: 'Verifikasi untuk membuka RANAH CCTV PROJECT SYSTEM',
       title: 'Keamanan RANAH CCTV',
-      subtitle: 'Gunakan sidik jari, wajah, atau kunci layar HP',
+      subtitle: 'Gunakan sidik jari atau wajah',
       description: 'Autentikasi diperlukan untuk mengakses data aplikasi.',
       maxAttempts: 3,
       allowedBiometryTypes: [
@@ -45,14 +45,6 @@ window.RanahSecurity = {
         BiometryType.FACE_AUTHENTICATION,
         BiometryType.IRIS_AUTHENTICATION
       ]
-    });
-  },
-  async authenticateDeviceCredential() {
-    return NativeBiometric.verifyIdentity({
-      title: 'Verifikasi Kunci Layar HP',
-      subtitle: 'Gunakan pola, PIN, atau sandi perangkat',
-      description: 'Verifikasi untuk membuka Ranah Project Management System',
-      allowedBiometryTypes: [BiometryType.DEVICE_CREDENTIAL]
     });
   }
 };
