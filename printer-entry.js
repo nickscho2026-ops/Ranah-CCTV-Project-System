@@ -43,9 +43,16 @@ window.RanahSecurity = {
       allowedBiometryTypes: [
         BiometryType.FINGERPRINT,
         BiometryType.FACE_AUTHENTICATION,
-        BiometryType.IRIS_AUTHENTICATION,
-        BiometryType.DEVICE_CREDENTIAL
+        BiometryType.IRIS_AUTHENTICATION
       ]
+    });
+  },
+  async authenticateDeviceCredential() {
+    return NativeBiometric.verifyIdentity({
+      title: 'Verifikasi Kunci Layar HP',
+      subtitle: 'Gunakan pola, PIN, atau sandi perangkat',
+      description: 'Verifikasi untuk membuka Ranah Project Management System',
+      allowedBiometryTypes: [BiometryType.DEVICE_CREDENTIAL]
     });
   }
 };
