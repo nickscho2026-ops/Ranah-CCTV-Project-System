@@ -71,6 +71,8 @@ jobs:
               image = Image.open(BytesIO(data)).convert('RGBA')
               image.save(f'android/app/src/main/res/mipmap-{density}/ic_launcher.png')
               image.save(f'android/app/src/main/res/mipmap-{density}/ic_launcher_round.png')
+          # Remove Capacitor's stale Android robot vector; otherwise Android 8+ prefers it over the PNG foreground.
+          rm -f android/app/src/main/res/drawable-anydpi-v24/ic_launcher_foreground.xml
           # Adaptive icons need the complete supplied logo inside Android's safe zone.
           data = cairosvg.svg2png(bytestring=svg.encode(), output_width=432, output_height=432)
           source = Image.open(BytesIO(data)).convert('RGBA')
