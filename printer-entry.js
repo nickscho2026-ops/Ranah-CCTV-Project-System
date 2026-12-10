@@ -5,10 +5,13 @@ import { Share } from '@capacitor/share';
 window.RanahPrinter = Printer;
 window.RanahBackup = {
   async exportJson(filename, data) {
+    // Write to app cache first: avoids scoped-storage/permission failures
+    // on newer Android versions. The Android share sheet lets the user
+    // save the exported JSON to Downloads, Drive, or another location.
     const result = await Filesystem.writeFile({
       path: filename,
       data,
-      directory: Directory.Documents,
+      directory: Directory.Cache,
       encoding: 'utf8',
       recursive: true
     });
