@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#192f55"/><g fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M130 220 164 145Q176 121 203 133L333 194Q355 205 343 232L300 325Q289 349 262 337L144 282Q117 270 130 220Z"/><path d="m315 218 72 17q24 6 16 30l-25 75q-8 23-31 12l-57-28"/><path d="M157 285v75q0 27-27 27h-42"/></g><circle cx="197" cy="187" r="14" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#192f55"/>
+<g fill="none" stroke="#fff" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+<path d="M105 177 137 112Q148 91 172 102L323 171Q345 181 334 205L288 300Q277 323 253 312L119 250Q94 239 105 177Z"/>
+<path d="m302 188 73 17q24 6 16 30l-26 76q-8 23-31 12l-58-28"/>
+<path d="M130 254v62q0 26-26 26H85"/>
+</g>
+<circle cx="164" cy="146" r="12" fill="#fff"/>
+<text x="256" y="399" fill="#fff" font-family="DejaVu Sans,Arial,sans-serif" font-size="48" font-weight="700" text-anchor="middle" letter-spacing="1">RANAH CCTV</text>
+<text x="256" y="435" fill="#fff" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="500" text-anchor="middle" letter-spacing=".7">PROJECT MANAGEMENT SYSTEM</text>
+</svg>
