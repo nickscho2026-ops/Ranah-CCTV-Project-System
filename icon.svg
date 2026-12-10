@@ -1,12 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="76" fill="#1b2f55"/>
-<g fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
-<path d="M173 126 Q174 101 200 111 L333 164 Q351 171 341 190 L301 273 Q291 294 270 284 L151 235 Q132 227 142 206 Z"/>
-<path d="M339 188 L381 197 Q399 201 390 220 L362 274 Q353 291 337 279 L300 252"/>
-<path d="M160 231 L160 298 Q160 318 140 318 L115 318 L115 352"/>
-<path d="M115 318 L115 352"/>
-</g>
-<circle cx="203" cy="179" r="12" fill="#fff"/>
-<text x="256" y="395" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="55" font-weight="700" text-anchor="middle" letter-spacing="1">RANAH CCTV</text>
-<text x="256" y="432" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="500" text-anchor="middle" letter-spacing="0.4">PROJECT MANAGEMENT SYSTEM</text>
+  <rect width="512" height="512" rx="112" fill="#1B2F55"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M142 145 Q142 122 165 132 L337 202 Q360 211 348 234 L302 326 Q291 349 268 339 L112 275 Q88 265 100 241 Z"/>
+    <path d="M341 217 L397 228 Q418 232 406 254 L376 314 Q365 336 345 321 L302 290"/>
+    <path d="M161 284 L161 355 Q161 382 135 382 L111 382 L111 414"/>
+  </g>
+  <circle cx="178" cy="207" r="17" fill="#FFFFFF"/>
 </svg>
