@@ -86,18 +86,19 @@ jobs:
           </adaptive-icon>
           EOF
           cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
-          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
-            case "$density" in
-              mdpi) size=48 ;;
-              hdpi) size=72 ;;
-              xhdpi) size=96 ;;
-              xxhdpi) size=144 ;;
-              xxxhdpi) size=192 ;;
-            esac
-            mkdir -p "android/app/src/main/res/mipmap-$density"
-            convert icon.svg -background none -resize "${size}x${size}" "android/app/src/main/res/mipmap-$density/ic_launcher.png"
-            cp "android/app/src/main/res/mipmap-$density/ic_launcher.png" "android/app/src/main/res/mipmap-$density/ic_launcher_round.png"
-          done
+          mkdir -p android/app/src/main/res/mipmap-anydpi
+          cat > android/app/src/main/res/mipmap-anydpi/ic_launcher.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="48dp" android:height="48dp"
+              android:viewportWidth="512" android:viewportHeight="512">
+              <path android:fillColor="#192F55" android:pathData="M112,0h288a112,112 0,0 1,112 112v288a112,112 0,0 1,-112 112h-288a112,112 0,0 1,-112 -112v-288a112,112 0,0 1,112 -112z"/>
+              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF"
+                  android:strokeWidth="30" android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M130,220 L164,145 Q176,121 203,133 L333,194 Q355,205 343,232 L300,325 Q289,349 262,337 L144,282 Q117,270 130,220 Z M315,218 L387,235 Q411,241 403,265 L378,340 Q370,363 347,352 L290,324 M157,285 L157,360 Q157,387 130,387 L88,387"/>
+              <path android:fillColor="#FFFFFF" android:pathData="M183,173a14,14 0,1 0,28 0a14,14 0,1 0,-28 0 M263,173a14,14 0,1 0,28 0a14,14 0,1 0,-28 0"/>
+          </vector>
+          EOF
+          cp android/app/src/main/res/mipmap-anydpi/ic_launcher.xml android/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml
       - name: Bangun APK
         run: cd android && ./gradlew assembleDebug
 
