@@ -77,7 +77,7 @@ jobs:
           </vector>
           EOF
           cat > android/app/src/main/res/values/ic_launcher_background.xml <<'EOF'
-          <resources><color name="ic_launcher_background">#101D35</color></resources>
+          <resources><color name="ic_launcher_background">#192F55</color></resources>
           EOF
           cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
