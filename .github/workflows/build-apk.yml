@@ -65,26 +65,28 @@ jobs:
           rm -rf android/app/src/main/res/drawable-anydpi-v24
           test ! -e android/app/src/main/res/drawable-anydpi-v24/ic_launcher_foreground.xml
           python - <<'PY'
-          import cairosvg
+          import re, base64
           from PIL import Image
           from io import BytesIO
           svg = open('icon.svg', encoding='utf-8').read()
+          match = re.search(r'href="data:image/[^;]+;base64,([^"]+)"', svg)
+          if not match:
+              raise SystemExit("Logo image data not found in icon.svg")
+          source = Image.open(BytesIO(base64.b64decode(match.group(1)))).convert('RGBA')
+          # Use the complete supplied logo image directly; do not rasterize its SVG wrapper.
+          side = min(source.width, source.height)
+          left = (source.width - side) // 2
+          top = (source.height - side) // 2
+          source = source.crop((left, top, left + side, top + side))
           for density, size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
-              data = cairosvg.svg2png(bytestring=svg.encode(), output_width=size, output_height=size)
-              image = Image.open(BytesIO(data)).convert('RGBA')
-              image.save(f'android/app/src/main/res/mipmap-{density}/ic_launcher.png')
-              image.save(f'android/app/src/main/res/mipmap-{density}/ic_launcher_round.png')
-          # Adaptive icons need the complete supplied logo inside Android's safe zone.
-          data = cairosvg.svg2png(bytestring=svg.encode(), output_width=432, output_height=432)
-          source = Image.open(BytesIO(data)).convert('RGBA')
-          foreground = Image.new('RGBA', (432, 432), (0, 0, 0, 0))
-          source.thumbnail((288, 288), Image.Resampling.LANCZOS)
-          foreground.alpha_composite(source, ((432-source.width)//2, (432-source.height)//2))
-          foreground.save('android/app/src/main/res/drawable/ic_launcher_foreground.png')
-          # App-level anydpi resource overrides the stale Capacitor robot vector in merged APK resources.
+              icon = source.resize((size, size), Image.Resampling.LANCZOS)
+              icon.save(f'android/app/src/main/res/mipmap-{density}/ic_launcher.png')
+              icon.save(f'android/app/src/main/res/mipmap-{density}/ic_launcher_round.png')
+          full = source.resize((432, 432), Image.Resampling.LANCZOS)
+          full.save('android/app/src/main/res/drawable/ic_launcher_foreground.png')
           import os
           os.makedirs('android/app/src/main/res/drawable-anydpi-v24', exist_ok=True)
-          foreground.save('android/app/src/main/res/drawable-anydpi-v24/ic_launcher_foreground.png')
+          full.save('android/app/src/main/res/drawable-anydpi-v24/ic_launcher_foreground.png')
           PY
           cat > android/app/src/main/res/values/ic_launcher_background.xml <<'EOF'
           <resources><color name="ic_launcher_background">#192F55</color></resources>
