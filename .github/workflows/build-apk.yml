@@ -57,48 +57,30 @@ jobs:
       - name: Sinkronkan aplikasi
         run: npx cap sync android
 
-      - name: Terapkan ikon CCTV pada launcher Android
+      - name: Terapkan logo Ranah CCTV sebagai launcher icon
         run: |
-          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
-          cat > android/app/src/main/res/drawable/ic_launcher_foreground.xml <<'EOF'
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="108dp" android:height="108dp"
-              android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF"
-                  android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"
-                  android:pathData="M29,43 L37,27 Q39,23 44,25 L69,37 Q73,39 71,44 L63,61 Q61,65 56,63 L32,52 Q27,50 29,43 Z"/>
-              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF"
-                  android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"
-                  android:pathData="M66,43 L78,46 Q81,47 80,51 L76,64 Q75,68 71,66 L61,61"/>
-              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF"
-                  android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"
-                  android:pathData="M35,52 L35,67 Q35,72 30,72 L22,72"/>
-              <path android:fillColor="#FFFFFF" android:pathData="M42,37 A3,3 0,1 0,42 43 A3,3 0,1 0,42 37"/>
-          </vector>
-          EOF
+          python -m pip install --quiet cairosvg pillow
+          mkdir -p android/app/src/main/res/drawable-nodpi android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
+          python - <<'PY'
+          import cairosvg
+          from PIL import Image
+          from io import BytesIO
+          svg = open('icon.svg', encoding='utf-8').read()
+          for density, size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
+              data = cairosvg.svg2png(bytestring=svg.encode(), output_width=size, output_height=size)
+              Image.open(BytesIO(data)).save(f'android/app/src/main/res/mipmap-{density}/ic_launcher.png')
+          cairosvg.svg2png(bytestring=svg.encode(), write_to='android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png', output_width=432, output_height=432)
+          PY
           cat > android/app/src/main/res/values/ic_launcher_background.xml <<'EOF'
           <resources><color name="ic_launcher_background">#192F55</color></resources>
           EOF
           cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
               <background android:drawable="@color/ic_launcher_background"/>
-              <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+              <foreground android:drawable="@drawable-nodpi/ic_launcher_foreground"/>
           </adaptive-icon>
           EOF
           cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
-          mkdir -p android/app/src/main/res/mipmap-anydpi
-          cat > android/app/src/main/res/mipmap-anydpi/ic_launcher.xml <<'EOF'
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="48dp" android:height="48dp"
-              android:viewportWidth="512" android:viewportHeight="512">
-              <path android:fillColor="#192F55" android:pathData="M112,0h288a112,112 0,0 1,112 112v288a112,112 0,0 1,-112 112h-288a112,112 0,0 1,-112 -112v-288a112,112 0,0 1,112 -112z"/>
-              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF"
-                  android:strokeWidth="30" android:strokeLineCap="round" android:strokeLineJoin="round"
-                  android:pathData="M130,220 L164,145 Q176,121 203,133 L333,194 Q355,205 343,232 L300,325 Q289,349 262,337 L144,282 Q117,270 130,220 Z M315,218 L387,235 Q411,241 403,265 L378,340 Q370,363 347,352 L290,324 M157,285 L157,360 Q157,387 130,387 L88,387"/>
-              <path android:fillColor="#FFFFFF" android:pathData="M183,173a14,14 0,1 0,28 0a14,14 0,1 0,-28 0 M263,173a14,14 0,1 0,28 0a14,14 0,1 0,-28 0"/>
-          </vector>
-          EOF
-          cp android/app/src/main/res/mipmap-anydpi/ic_launcher.xml android/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml
       - name: Bangun APK
         run: cd android && ./gradlew assembleDebug
 
