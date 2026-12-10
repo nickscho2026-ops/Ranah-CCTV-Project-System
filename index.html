@@ -46,5 +46,6 @@ function backup(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/
 function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.products)||!Array.isArray(d.projects))throw Error();if(confirm('Pulihkan backup? Data saat ini akan diganti.')){db={products:d.products,projects:d.projects,payments:d.payments||[]};save();show('dashboard');alert('Data berhasil dipulihkan.')}}catch(err){alert('File backup tidak valid.')}};r.readAsText(f)}
 function openModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.add('show')}
 function closeModal(){document.getElementById('modal').classList.remove('show')}
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 show('dashboard');
 </script></body></html>
