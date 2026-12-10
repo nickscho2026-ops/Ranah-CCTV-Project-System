@@ -99,16 +99,12 @@ jobs:
           os.makedirs('android/app/src/main/res/drawable-anydpi-v24', exist_ok=True)
           full.save('android/app/src/main/res/drawable-anydpi-v24/ic_launcher_foreground.png')
           PY
-          cat > android/app/src/main/res/values/ic_launcher_background.xml <<'EOF'
-          <resources><color name="ic_launcher_background">#192F55</color></resources>
-          EOF
-          cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
-          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-              <background android:drawable="@color/ic_launcher_background"/>
-              <foreground android:drawable="@drawable/ic_launcher_foreground"/>
-          </adaptive-icon>
-          EOF
-          cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+          # Use density-specific PNG launcher icons directly. Remove adaptive resources that
+          # caused some Android launchers to show only the navy background layer.
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          rm -rf android/app/src/main/res/drawable-anydpi-v24
+          rm -f android/app/src/main/res/drawable/ic_launcher_foreground.png
+          rm -f android/app/src/main/res/drawable/ic_launcher_background.xml
       - name: Bangun APK
         run: cd android && ./gradlew assembleDebug
 
