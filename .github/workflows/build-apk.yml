@@ -63,7 +63,6 @@ jobs:
           mkdir -p android/app/src/main/res/drawable-nodpi android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
           # Remove Capacitor's stale Android robot vector; otherwise Android 8+ prefers it over the PNG foreground.
           rm -rf android/app/src/main/res/drawable-anydpi-v24
-          find android/app/src/main/res -type f \\( -name 'ic_launcher_foreground.xml' -o -name '*ic_launcher_foreground__*.xml' \\) -delete
           test ! -e android/app/src/main/res/drawable-anydpi-v24/ic_launcher_foreground.xml
           python - <<'PY'
           import cairosvg
