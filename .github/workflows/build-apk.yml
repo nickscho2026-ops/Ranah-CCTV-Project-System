@@ -64,12 +64,16 @@ jobs:
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               android:width="108dp" android:height="108dp"
               android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#FFFFFF" android:pathData="M20,36 Q20,29 28,29 H69 Q77,29 77,37 V67 Q77,75 69,75 H28 Q20,75 20,67 Z"/>
-              <path android:fillColor="#FFFFFF" android:pathData="M77,42 L91,33 Q95,31 95,37 V67 Q95,73 91,70 L77,61 Z"/>
-              <path android:fillColor="#101D35" android:pathData="M39,39 A14,14 0,1 0,39 67 A14,14 0,1 0,39 39"/>
-              <path android:fillColor="#2878E5" android:pathData="M39,45 A8,8 0,1 0,39 61 A8,8 0,1 0,39 45"/>
-              <path android:fillColor="#4DA3FF" android:pathData="M39,49 A4,4 0,1 0,39 57 A4,4 0,1 0,39 49"/>
-              <path android:fillColor="#FFFFFF" android:pathData="M27,80 H82 V85 H27 Z"/>
+              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF"
+                  android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M29,43 L37,27 Q39,23 44,25 L69,37 Q73,39 71,44 L63,61 Q61,65 56,63 L32,52 Q27,50 29,43 Z"/>
+              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF"
+                  android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M66,43 L78,46 Q81,47 80,51 L76,64 Q75,68 71,66 L61,61"/>
+              <path android:fillColor="#00000000" android:strokeColor="#FFFFFF"
+                  android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"
+                  android:pathData="M35,52 L35,67 Q35,72 30,72 L22,72"/>
+              <path android:fillColor="#FFFFFF" android:pathData="M42,37 A3,3 0,1 0,42 43 A3,3 0,1 0,42 37"/>
           </vector>
           EOF
           cat > android/app/src/main/res/values/ic_launcher_background.xml <<'EOF'
