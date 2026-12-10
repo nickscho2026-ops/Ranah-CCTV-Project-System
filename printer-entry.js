@@ -29,7 +29,9 @@ window.RanahBackup = {
 // Native authentication using the Android biometric prompt and device lock screen.
 window.RanahSecurity = {
   async check() {
-    return NativeBiometric.isAvailable({ useFallback: true });
+    const result = await NativeBiometric.isAvailable({ useFallback: true });
+    // Plugin returns isAvailable; normalize it for the app's settings check.
+    return { ...result, deviceIsSecure: !!result.isAvailable };
   },
   async authenticate() {
     return NativeBiometric.verifyIdentity({
