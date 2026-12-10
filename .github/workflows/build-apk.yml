@@ -44,10 +44,11 @@ jobs:
       - name: Instal dependensi
         run: npm install --no-audit --no-fund
 
-      - name: Siapkan aset aplikasi offline
+      - name: Siapkan aset aplikasi offline dan jembatan cetak
         run: |
           mkdir -p www
           cp index.html manifest.json sw.js icon.svg www/
+          npx esbuild printer-entry.js --bundle --format=iife --outfile=www/printer.js
 
       - name: Buat proyek Android
         run: npx cap add android
