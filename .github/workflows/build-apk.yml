@@ -1,5 +1,8 @@
 name: Build APK Android Offline
 
+env:
+  APP_VERSION: 1.0.1.1
+
 on:
   workflow_dispatch:
   push:
@@ -174,11 +177,14 @@ jobs:
       - name: Bangun APK
         run: cd android && ./gradlew assembleDebug
 
+      - name: Siapkan nama APK versi
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "android/app/build/outputs/apk/debug/Ranah Project v${APP_VERSION}.apk"
+
       - name: Simpan APK
         uses: actions/upload-artifact@v4
         with:
-          name: ranah-cctv-project-system-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: ranah-project-v${{ env.APP_VERSION }}
+          path: android/app/build/outputs/apk/debug/Ranah Project v${{ env.APP_VERSION }}.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -186,11 +192,11 @@ jobs:
         if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: apk-v1.0.0-${{ github.run_number }}
-          name: RANAH CCTV PROJECT SYSTEM APK v1.0.0 (Build ${{ github.run_number }})
+          tag_name: apk-v${{ env.APP_VERSION }}-${{ github.run_number }}
+          name: Ranah Project v${{ env.APP_VERSION }} (Build ${{ github.run_number }})
           body: |
             APK Android untuk RANAH CCTV PROJECT SYSTEM.
             Dibangun otomatis dari branch main.
             Tipe: Debug APK untuk instalasi dan uji coba Android.
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          files: android/app/build/outputs/apk/debug/Ranah Project v${{ env.APP_VERSION }}.apk
           fail_on_unmatched_files: true
