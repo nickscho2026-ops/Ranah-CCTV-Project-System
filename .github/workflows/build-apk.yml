@@ -192,7 +192,7 @@ jobs:
           p = Path('android/app/build.gradle')
           s = p.read_text(encoding='utf-8')
           if 'ranahRelease' not in s:
-              android = re.search(r'android\\s*\\{', s)
+              android = re.search(r'android\s*\{', s)
               if not android:
                   raise SystemExit('Blok android tidak ditemukan di build.gradle')
               signing = '''
@@ -207,7 +207,7 @@ jobs:
               }
           '''
               s = s[:android.end()] + signing + s[android.end():]
-              bt = re.search(r'buildTypes\\s*\\{', s)
+              bt = re.search(r'buildTypes\s*\{', s)
               if not bt:
                   raise SystemExit('Blok buildTypes tidak ditemukan di build.gradle')
               start = bt.end()
@@ -220,10 +220,10 @@ jobs:
               if depth:
                   raise SystemExit('Blok buildTypes tidak seimbang')
               body = s[start:i-1]
-              dbg = re.search(r'\\bdebug\\s*\\{', body)
+              dbg = re.search(r'\bdebug\s*\{', body)
               if dbg:
                   pos = start + dbg.end()
-                  s = s[:pos] + '\\n                signingConfig signingConfigs.ranahRelease' + s[pos:]
+                  s = s[:pos] + '\n                signingConfig signingConfigs.ranahRelease' + s[pos:]
               else:
                   s = s[:i-1] + '''
                   debug {
