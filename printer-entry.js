@@ -1,6 +1,5 @@
 import { Printer } from '@bcyesil/capacitor-plugin-printer';
 import { Filesystem, Directory } from '@capacitor/filesystem';
-import { Share } from '@capacitor/share';
 import { NativeBiometric, BiometryType } from '@capgo/capacitor-native-biometric';
 
 window.RanahPrinter = Printer;
