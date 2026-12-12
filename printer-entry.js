@@ -1,19 +1,13 @@
 import { Printer } from '@bcyesil/capacitor-plugin-printer';
-import { Filesystem, Directory } from '@capacitor/filesystem';
+import { registerPlugin } from '@capacitor/core';
 import { NativeBiometric, BiometryType } from '@capgo/capacitor-native-biometric';
 
 window.RanahPrinter = Printer;
+const RanahSaveFile = registerPlugin('RanahSaveFile');
 window.RanahBackup = {
   async exportJson(filename, data) {
-    // Simpan langsung ke folder Documents perangkat, tanpa membuka menu berbagi.
-    const result = await Filesystem.writeFile({
-      path: filename,
-      data,
-      directory: Directory.Documents,
-      encoding: 'utf8',
-      recursive: true
-    });
-    return result;
+    // Android membuka dialog sistem "Simpan sebagai" agar pengguna memilih folder sendiri.
+    return await RanahSaveFile.saveFile({ filename, data });
   }
 };
 
