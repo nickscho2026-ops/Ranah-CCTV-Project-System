@@ -57,6 +57,72 @@ jobs:
       - name: Sinkronkan aplikasi
         run: npx cap sync android
 
+      - name: Tambahkan dialog Simpan Sebagai Android untuk backup
+        run: |
+          mkdir -p android/app/src/main/java/id/ranahcctv/projectsystem
+          cat > android/app/src/main/java/id/ranahcctv/projectsystem/RanahSaveFilePlugin.java <<'JAVA'
+          package id.ranahcctv.projectsystem;
+
+          import android.app.Activity;
+          import android.content.Intent;
+          import android.net.Uri;
+          import java.io.OutputStream;
+          import java.nio.charset.StandardCharsets;
+          import com.getcapacitor.ActivityResult;
+          import com.getcapacitor.JSObject;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.ActivityCallback;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+
+          @CapacitorPlugin(name = "RanahSaveFile")
+          public class RanahSaveFilePlugin extends Plugin {
+              @PluginMethod
+              public void saveFile(PluginCall call) {
+                  String filename = call.getString("filename");
+                  String data = call.getString("data");
+                  if (filename == null || data == null) {
+                      call.reject("Nama file atau isi backup kosong");
+                      return;
+                  }
+                  Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                  intent.addCategory(Intent.CATEGORY_OPENABLE);
+                  intent.setType("application/json");
+                  intent.putExtra(Intent.EXTRA_TITLE, filename);
+                  startActivityForResult(call, intent, "handleSaveResult");
+              }
+
+              @ActivityCallback
+              private void handleSaveResult(PluginCall call, ActivityResult result) {
+                  if (call == null) return;
+                  if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null) {
+                      call.reject("Penyimpanan dibatalkan");
+                      return;
+                  }
+                  Uri uri = result.getData().getData();
+                  String data = call.getString("data");
+                  try (OutputStream output = getContext().getContentResolver().openOutputStream(uri)) {
+                      if (output == null) throw new Exception("Tidak dapat membuka file tujuan");
+                      output.write(data.getBytes(StandardCharsets.UTF_8));
+                      JSObject response = new JSObject();
+                      response.put("uri", uri.toString());
+                      call.resolve(response);
+                  } catch (Exception error) {
+                      call.reject("Gagal menyimpan backup: " + error.getMessage(), error);
+                  }
+              }
+          }
+          JAVA
+          python - <<'PY'
+          p='android/app/src/main/java/id/ranahcctv/projectsystem/MainActivity.java'
+          s=open(p,encoding='utf-8').read()
+          if 'RanahSaveFilePlugin' not in s:
+              s=s.replace('import com.getcapacitor.BridgeActivity;', 'import com.getcapacitor.BridgeActivity;\nimport id.ranahcctv.projectsystem.RanahSaveFilePlugin;')
+              s=s.replace('public class MainActivity extends BridgeActivity {', 'public class MainActivity extends BridgeActivity {\n    @Override\n    public void onCreate(android.os.Bundle savedInstanceState) {\n        registerPlugin(RanahSaveFilePlugin.class);\n        super.onCreate(savedInstanceState);\n    }')
+              open(p,'w',encoding='utf-8').write(s)
+          PY
+
       - name: Terapkan logo Ranah CCTV sebagai launcher icon
         run: |
           python -m pip install --quiet cairosvg pillow numpy
