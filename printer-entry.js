@@ -6,21 +6,13 @@ import { NativeBiometric, BiometryType } from '@capgo/capacitor-native-biometric
 window.RanahPrinter = Printer;
 window.RanahBackup = {
   async exportJson(filename, data) {
-    // Write to app cache first: avoids scoped-storage/permission failures
-    // on newer Android versions. The Android share sheet lets the user
-    // save the exported JSON to Downloads, Drive, or another location.
+    // Simpan langsung ke folder Documents perangkat, tanpa membuka menu berbagi.
     const result = await Filesystem.writeFile({
       path: filename,
       data,
-      directory: Directory.Cache,
+      directory: Directory.Documents,
       encoding: 'utf8',
       recursive: true
-    });
-    await Share.share({
-      title: 'Backup RANAH CCTV PROJECT SYSTEM',
-      text: 'Simpan file backup data Ranah CCTV ini di tempat aman.',
-      url: result.uri,
-      dialogTitle: 'Simpan atau bagikan backup'
     });
     return result;
   }
