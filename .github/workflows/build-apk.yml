@@ -189,19 +189,19 @@ jobs:
           p = Path('android/app/build.gradle')
           s = p.read_text(encoding='utf-8')
           if 'signingConfigs.ranahRelease' not in s:
-              android = re.search(r'android\\s*\\{', s)
+              android = re.search(r'android\s*\{', s)
               if not android:
                   raise SystemExit('Blok android tidak ditemukan di build.gradle')
               signing = '''\n    signingConfigs {\n        ranahRelease {\n            storeFile file("ranah-release.p12")\n            storeType "pkcs12"\n            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")\n            keyAlias System.getenv("ANDROID_KEY_ALIAS")\n            keyPassword System.getenv("ANDROID_KEY_PASSWORD")\n        }\n    }\n'''
               s = s[:android.end()] + signing + s[android.end():]
-              build_types = re.search(r'buildTypes\\s*\\{', s)
+              build_types = re.search(r'buildTypes\s*\{', s)
               if not build_types:
                   raise SystemExit('Blok buildTypes tidak ditemukan di build.gradle')
-              debug = re.search(r'debug\\s*\\{', s[build_types.end():])
+              debug = re.search(r'debug\s*\{', s[build_types.end():])
               if not debug:
                   raise SystemExit('Konfigurasi build debug tidak ditemukan')
               pos = build_types.end() + debug.end()
-              s = s[:pos] + '\\n            signingConfig signingConfigs.ranahRelease' + s[pos:]
+              s = s[:pos] + '\n            signingConfig signingConfigs.ranahRelease' + s[pos:]
               p.write_text(s, encoding='utf-8')
           PY
 
