@@ -158,10 +158,9 @@ let system=document.getElementById('rSystem').value,qty=num(document.getElementB
 if(rabEditingId){
 let index=db.projects.findIndex(x=>x.id===rabEditingId),old=db.projects[index];
 if(!old){alert('Proyek tidak ditemukan. Muat ulang daftar proyek.');show('proyek');return}
-if(old.stockApplied){
-let oldQty={},newQty={};
-(old.items||[]).forEach(it=>{if(it.pid)oldQty[it.pid]=(oldQty[it.pid]||0)+num(it.q)});
-r.items.forEach(it=>{if(it.pid)newQty[it.pid]=(newQty[it.pid]||0)+num(it.q)});
+let oldQty={},newQty={},shouldApply=['Proses','Selesai'].includes(old.status);
+if(old.stockApplied)(old.items||[]).forEach(it=>{if(it.pid)oldQty[it.pid]=(oldQty[it.pid]||0)+num(it.q)});
+if(shouldApply)r.items.forEach(it=>{if(it.pid)newQty[it.pid]=(newQty[it.pid]||0)+num(it.q)});
 for(let pid of Object.keys(newQty)){
 let pr=db.products.find(x=>x.id===pid);
 if(!pr||num(pr.stock)+(oldQty[pid]||0)<newQty[pid]){
@@ -169,8 +168,7 @@ alert('Stok tidak mencukupi untuk komponen '+(pr?.name||'produk yang dipilih')+'
 }
 }
 db.products.forEach(pr=>{let before=oldQty[pr.id]||0,after=newQty[pr.id]||0;if(before||after)pr.stock=Math.max(0,num(pr.stock)+before-after)});
-}
-db.projects[index]={...old,name,qty,system,price:r.total,cost:r.cost,items:r.items,serviceType:r.serviceType,install:r.install,installPoints:r.installPoints,maintenance:r.maintenance,maintenancePoints:r.maintenancePoints,trans:r.trans,extra:r.extra,updatedAt:new Date().toISOString()};
+db.projects[index]={...old,name,qty,system,price:r.total,cost:r.cost,items:r.items,serviceType:r.serviceType,install:r.install,installPoints:r.installPoints,maintenance:r.maintenance,maintenancePoints:r.maintenancePoints,trans:r.trans,extra:r.extra,stockApplied:shouldApply&&r.items.some(it=>it.pid),updatedAt:new Date().toISOString()};
 save();rabEditingId=null;alert('RAB proyek berhasil diperbarui. Data pembayaran dan status proyek tetap aman.');show('proyek');return;
 }
 let today=new Date().toISOString().slice(0,10);
