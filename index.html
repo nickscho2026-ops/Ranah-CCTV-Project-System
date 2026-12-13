@@ -143,12 +143,13 @@ html[data-theme="dark"] .invoiceCustomer span,html[data-theme="dark"] .invoiceBr
 const THEME_KEY='ranahDisplayTheme_v1';
 const THEME_NAMES={ocean:'Ocean Blue',dark:'Dark Mode',emerald:'Emerald',purple:'Purple',rose:'Rose',red:'Ruby Red',orange:'Sunset Orange',amber:'Amber',lime:'Lime',teal:'Teal',cyan:'Cyan',indigo:'Indigo',slate:'Slate',custom:'Warna Pilihan'};
 const THEME_COLORS={ocean:'#2878e5',dark:'#5599f5',emerald:'#15966d',purple:'#7652d6',rose:'#e34f87',red:'#dc3f4f',orange:'#ea762e',amber:'#c58b12',lime:'#70a927',teal:'#138f91',cyan:'#159fbd',indigo:'#4b62cf',slate:'#64748b'};
+function hexDarken(hex,amount){const h=String(hex||'#2878e5').replace('#','');if(!/^[0-9a-f]{6}$/i.test(h))return '#101d35';const n=parseInt(h,16),f=1-amount;return '#'+[16,8,0].map(k=>Math.round(((n>>k)&255)*f).toString(16).padStart(2,'0')).join('');}
 function hexToPale(hex){const h=String(hex||'#2878e5').replace('#','');if(!/^[0-9a-f]{6}$/i.test(h))return '#eaf3ff';const n=parseInt(h,16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return 'rgb('+Math.round(r*.08+255*.92)+','+Math.round(g*.08+255*.92)+','+Math.round(b*.08+255*.92)+')';}
 function applyTheme(theme,customColor){
  if(!THEME_NAMES[theme])theme='ocean';
  const color=theme==='custom'?(customColor||localStorage.getItem(THEME_KEY+'_custom')||'#2878e5'):THEME_COLORS[theme];
  document.documentElement.dataset.theme=theme;
- if(theme!=='dark'){document.documentElement.style.setProperty('--blue',color);document.documentElement.style.setProperty('--pale',hexToPale(color));}
+ if(theme!=='dark'){document.documentElement.style.setProperty('--blue',color);document.documentElement.style.setProperty('--pale',hexToPale(color));document.documentElement.style.setProperty('--navy',hexDarken(color,.62));document.documentElement.style.setProperty('--navy2',hexDarken(color,.42));}else{['--blue','--pale','--navy','--navy2'].forEach(v=>document.documentElement.style.removeProperty(v));}
  try{localStorage.setItem(THEME_KEY,theme);if(theme==='custom'&&color)localStorage.setItem(THEME_KEY+'_custom',color)}catch(e){}
  document.querySelectorAll('.theme-choice').forEach(b=>{b.classList.toggle('active',b.dataset.theme===theme);b.setAttribute('aria-pressed',b.dataset.theme===theme?'true':'false')});
  const picker=document.getElementById('customThemeColor');if(picker&&theme==='custom')picker.value=color;
