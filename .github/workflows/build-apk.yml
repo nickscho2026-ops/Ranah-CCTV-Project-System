@@ -1,7 +1,7 @@
 name: Build APK Android Offline
 
 env:
-  APP_VERSION: 1.0.1.6
+  APP_VERSION: 1.0.1.7
 
 on:
   workflow_dispatch:
@@ -69,6 +69,10 @@ jobs:
           import android.app.Activity;
           import android.content.Intent;
           import android.net.Uri;
+          import android.content.ContentValues;
+          import android.os.Build;
+          import android.os.Environment;
+          import android.provider.MediaStore;
           import java.io.OutputStream;
           import java.nio.charset.StandardCharsets;
           import androidx.activity.result.ActivityResult;
@@ -81,6 +85,33 @@ jobs:
 
           @CapacitorPlugin(name = "RanahSaveFile")
           public class RanahSaveFilePlugin extends Plugin {
+              @PluginMethod
+              public void autoSaveFile(PluginCall call) {
+                  String filename = call.getString("filename");
+                  String data = call.getString("data");
+                  if (filename == null || data == null) { call.reject("Backup kosong"); return; }
+                  try {
+                      ContentValues values = new ContentValues();
+                      values.put(MediaStore.MediaColumns.DISPLAY_NAME, filename);
+                      values.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                          values.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Ranah CCTV Backup");
+                          values.put(MediaStore.MediaColumns.IS_PENDING, 1);
+                      }
+                      Uri uri = getContext().getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                      if (uri == null) throw new Exception("Folder backup tidak tersedia");
+                      try (OutputStream output = getContext().getContentResolver().openOutputStream(uri)) {
+                          if (output == null) throw new Exception("File tidak dapat dibuka");
+                          output.write(data.getBytes(StandardCharsets.UTF_8));
+                      }
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                          ContentValues done = new ContentValues(); done.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                          getContext().getContentResolver().update(uri, done, null, null);
+                      }
+                      JSObject response = new JSObject(); response.put("uri", uri.toString()); call.resolve(response);
+                  } catch (Exception error) { call.reject("Backup otomatis gagal: " + error.getMessage(), error); }
+              }
+
               @PluginMethod
               public void saveFile(PluginCall call) {
                   String filename = call.getString("filename");
