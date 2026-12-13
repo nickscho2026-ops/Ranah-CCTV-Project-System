@@ -5,10 +5,8 @@ import { NativeBiometric, BiometryType } from '@capgo/capacitor-native-biometric
 window.RanahPrinter = Printer;
 const RanahSaveFile = registerPlugin('RanahSaveFile');
 window.RanahBackup = {
-  async exportJson(filename, data) {
-    // Android membuka dialog sistem "Simpan sebagai" agar pengguna memilih folder sendiri.
-    return await RanahSaveFile.saveFile({ filename, data });
-  }
+  async exportJson(filename, data) { return await RanahSaveFile.saveFile({ filename, data }); },
+  async autoSaveJson(filename, data) { return await RanahSaveFile.autoSaveFile({ filename, data }); }
 };
 
 // Native authentication using the Android biometric prompt and device lock screen.
