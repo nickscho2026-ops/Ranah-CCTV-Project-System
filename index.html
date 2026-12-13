@@ -131,11 +131,15 @@ html[data-theme="dark"] .invoiceBrand h2,html[data-theme="dark"] .invoiceMeta st
 html[data-theme="dark"] .invoiceRule{background:#5599f5}
 html[data-theme="dark"] .doc h2{color:#c5d9fb}
 html[data-theme="dark"] .invoiceCustomer span,html[data-theme="dark"] .invoiceBrand p,html[data-theme="dark"] .invoiceThanks{color:#b7c6da}
-.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.theme-choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.theme-choice{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;font-size:13px}
 .theme-choice.active{outline:2px solid var(--blue);border-color:var(--blue)}
-.theme-dot{width:27px;height:27px;border-radius:50%;flex:none;border:2px solid #ffffff99}
-@media(max-width:420px){.theme-options{grid-template-columns:1fr}}
+.theme-dot{width:24px;height:24px;border-radius:50%;flex:none;border:2px solid #ffffff99}
+.color-palette{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;padding:10px 2px}
+.palette-swatch{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid #ffffff;background:var(--swatch);box-shadow:0 0 0 1px #aab4c2;cursor:pointer;min-width:0}
+.palette-swatch:active{transform:scale(.9)}
+.palette-swatch:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(min-width:600px){.color-palette{grid-template-columns:repeat(10,minmax(0,1fr))}}
 </style></head><body><div class="app"><aside class="side" id="sidebar"><div class="brand"><div class="logo">📹</div><div><b>Ranah Project Management System</b><small>By Ranah CCTV Bukittinggi</small></div></div><nav class="nav" id="nav">
 <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="produk">▣ &nbsp; Database Produk</button><button data-page="rab">▤ &nbsp; Kalkulator RAB</button><button data-page="proyek">▰ &nbsp; Proyek</button><button data-page="dokumen">▧ &nbsp; Penawaran & Invoice</button><button data-page="laporan">▥ &nbsp; Laporan Keuntungan</button><button data-page="backup">⚙ &nbsp; Pengaturan & Backup</button></nav></aside><main class="main"><header class="top"><div><button class="mobilemenu" onclick="toggleMenu()">☰</button><strong id="topTitle">Dashboard</strong></div><span>Admin · Ranah CCTV Bukittinggi</span></header><section class="content" id="view"></section></main></div>
 <div class="app-lock" id="appLock"><div class="app-lock-card"><div class="app-lock-mark">📹</div><h2>Ranah Project Management System</h2><small>By Ranah CCTV Bukittinggi</small><p id="appLockMessage">Verifikasi keamanan untuk membuka aplikasi.</p><button class="btn" id="appUnlockButton" onclick="authenticateApp()">Buka dengan Biometrik</button></div></div><div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle"></h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
@@ -143,13 +147,26 @@ html[data-theme="dark"] .invoiceCustomer span,html[data-theme="dark"] .invoiceBr
 const THEME_KEY='ranahDisplayTheme_v1';
 const THEME_NAMES={ocean:'Ocean Blue',dark:'Dark Mode',emerald:'Emerald',purple:'Purple',rose:'Rose',red:'Ruby Red',orange:'Sunset Orange',amber:'Amber',lime:'Lime',teal:'Teal',cyan:'Cyan',indigo:'Indigo',slate:'Slate',custom:'Warna Pilihan'};
 const THEME_COLORS={ocean:'#2878e5',dark:'#5599f5',emerald:'#15966d',purple:'#7652d6',rose:'#e34f87',red:'#dc3f4f',orange:'#ea762e',amber:'#c58b12',lime:'#70a927',teal:'#138f91',cyan:'#159fbd',indigo:'#4b62cf',slate:'#64748b'};
+const THEME_PALETTE=[
+ '#ef4444','#dc2626','#b91c1c','#f97316','#ea580c','#c2410c',
+ '#f59e0b','#d97706','#a16207','#eab308','#ca8a04','#a3a31a',
+ '#84cc16','#65a30d','#4d7c0f','#22c55e','#16a34a','#15803d',
+ '#10b981','#059669','#047857','#14b8a6','#0d9488','#0f766e',
+ '#06b6d4','#0891b2','#0e7490','#0ea5e9','#0284c7','#0369a1',
+ '#3b82f6','#2563eb','#1d4ed8','#6366f1','#4f46e5','#4338ca',
+ '#8b5cf6','#7c3aed','#6d28d9','#a855f7','#9333ea','#7e22ce',
+ '#d946ef','#c026d3','#a21caf','#ec4899','#db2777','#be185d',
+ '#f43f5e','#fb7185','#fda4af','#a1a1aa','#71717a','#52525b',
+ '#64748b','#475569','#334155','#1e293b'
+];
 function hexDarken(hex,amount){const h=String(hex||'#2878e5').replace('#','');if(!/^[0-9a-f]{6}$/i.test(h))return '#101d35';const n=parseInt(h,16),f=1-amount;return '#'+[16,8,0].map(k=>Math.round(((n>>k)&255)*f).toString(16).padStart(2,'0')).join('');}
 function hexToPale(hex){const h=String(hex||'#2878e5').replace('#','');if(!/^[0-9a-f]{6}$/i.test(h))return '#eaf3ff';const n=parseInt(h,16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return 'rgb('+Math.round(r*.08+255*.92)+','+Math.round(g*.08+255*.92)+','+Math.round(b*.08+255*.92)+')';}
 function applyTheme(theme,customColor){
  if(!THEME_NAMES[theme])theme='ocean';
  const color=theme==='custom'?(customColor||localStorage.getItem(THEME_KEY+'_custom')||'#2878e5'):THEME_COLORS[theme];
  document.documentElement.dataset.theme=theme;
- if(theme!=='dark'){document.documentElement.style.setProperty('--blue',color);document.documentElement.style.setProperty('--pale',hexToPale(color));document.documentElement.style.setProperty('--navy',hexDarken(color,.62));document.documentElement.style.setProperty('--navy2',hexDarken(color,.42));}else{['--blue','--pale','--navy','--navy2'].forEach(v=>document.documentElement.style.removeProperty(v));}
+ if(theme!=='dark'){document.documentElement.style.setProperty('--blue',color);document.documentElement.style.setProperty('--pale',hexToPale(color));document.documentElement.style.setProperty('--navy',hexDarken(color,.62));document.documentElement.style.setProperty('--navy2',hexDarken(color,.42));}
+ else{['--blue','--pale','--navy','--navy2'].forEach(v=>document.documentElement.style.removeProperty(v));}
  try{localStorage.setItem(THEME_KEY,theme);if(theme==='custom'&&color)localStorage.setItem(THEME_KEY+'_custom',color)}catch(e){}
  document.querySelectorAll('.theme-choice').forEach(b=>{b.classList.toggle('active',b.dataset.theme===theme);b.setAttribute('aria-pressed',b.dataset.theme===theme?'true':'false')});
  const picker=document.getElementById('customThemeColor');if(picker&&theme==='custom')picker.value=color;
@@ -158,10 +175,11 @@ function selectTheme(theme){applyTheme(theme);const note=document.getElementById
 function selectCustomTheme(color){if(!/^#[0-9a-f]{6}$/i.test(color))return;applyTheme('custom',color);const note=document.getElementById('themeStatus');if(note)note.textContent='Warna pilihan '+color.toUpperCase()+' diterapkan dan tersimpan.';}
 function themePanel(){
  const current=localStorage.getItem(THEME_KEY)||'ocean';
- const choices=[['ocean','#2878e5'],['dark','#172945'],['emerald','#15966d'],['purple','#7652d6'],['rose','#e34f87'],['red','#dc3f4f'],['orange','#ea762e'],['amber','#c58b12'],['lime','#70a927'],['teal','#138f91'],['cyan','#159fbd'],['indigo','#4b62cf'],['slate','#64748b']];
- const cards=choices.map(([id,color])=>'<button type="button" class="theme-choice '+(current===id?'active':'')+'" data-theme="'+id+'" aria-pressed="'+(current===id?'true':'false')+'" onclick="selectTheme(\''+id+'\')"><span class="theme-dot" style="background:'+color+'"></span><strong>'+THEME_NAMES[id]+'</strong></button>').join('');
+ const presets=Object.entries(THEME_COLORS).filter(([id])=>id!=='dark');
+ const swatches=THEME_PALETTE.map((color,i)=>'<button type="button" class="palette-swatch" title="Warna '+color+'" aria-label="Pilih warna '+color+'" style="--swatch:'+color+'" onclick="selectCustomTheme(\''+color+'\')"></button>').join('');
+ const cards=presets.map(([id,color])=>'<button type="button" class="theme-choice '+(current===id?'active':'')+'" data-theme="'+id+'" aria-pressed="'+(current===id?'true':'false')+'" onclick="selectTheme(\''+id+'\')"><span class="theme-dot" style="background:'+color+'"></span><strong>'+THEME_NAMES[id]+'</strong></button>').join('');
  const custom=localStorage.getItem(THEME_KEY+'_custom')||'#2878e5';
- return '<div class="panel" style="margin-bottom:15px"><h3>🎨 Tema Tampilan</h3><p class="muted">Pilih dari 13 warna tema atau tentukan sendiri warna favoritmu. Perubahan langsung diterapkan dan tersimpan otomatis.</p><div class="theme-options">'+cards+'</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:10px"><label for="customThemeColor"><strong>Warna pilihan sendiri</strong></label><input id="customThemeColor" type="color" value="'+custom+'" onchange="selectCustomTheme(this.value)" style="width:54px;height:42px;border:0;background:transparent;padding:0;cursor:pointer"><button type="button" class="btn secondary" onclick="selectCustomTheme(document.getElementById(\'customThemeColor\').value)">Terapkan warna</button></div><p id="themeStatus" class="muted" style="font-size:12px;margin:10px 0 0">Tema '+(THEME_NAMES[current]||'Ocean Blue')+' sedang digunakan.</p></div>';
+ return '<div class="panel" style="margin-bottom:15px"><h3>🎨 Tema Tampilan</h3><p class="muted">Pilih tema siap pakai atau sentuh salah satu warna pada palet. Kamu juga bisa menentukan warna sendiri.</p><div class="theme-options">'+cards+'</div><h4 style="margin:18px 0 8px">Palet Warna</h4><div class="color-palette">'+swatches+'</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:10px"><label for="customThemeColor"><strong>Warna pilihan sendiri</strong></label><input id="customThemeColor" type="color" value="'+custom+'" onchange="selectCustomTheme(this.value)" style="width:54px;height:42px;border:0;background:transparent;padding:0;cursor:pointer"><button type="button" class="btn secondary" onclick="selectCustomTheme(document.getElementById(\'customThemeColor\').value)">Terapkan warna</button></div><p id="themeStatus" class="muted" style="font-size:12px;margin:10px 0 0">Tema '+(THEME_NAMES[current]||'Ocean Blue')+' sedang digunakan.</p></div>';
 }
 let brandLogoDraft=null;
 function loadBrand(){try{return Object.assign({name:'Ranah Project Management System',subtitle:'By Ranah CCTV Bukittinggi',location:'Bukittinggi, Sumatera Barat',tagline:'Jual & Pasang CCTV Profesional',logo:''},JSON.parse(localStorage.getItem(BRAND_KEY)||'{}'))}catch(e){return{name:'Ranah Project Management System',subtitle:'By Ranah CCTV Bukittinggi',location:'Bukittinggi, Sumatera Barat',tagline:'Jual & Pasang CCTV Profesional',logo:''}}}
