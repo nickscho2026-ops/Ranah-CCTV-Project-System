@@ -1,6 +1,7 @@
 import { Printer } from '@bcyesil/capacitor-plugin-printer';
 import { registerPlugin } from '@capacitor/core';
 import { NativeBiometric, BiometryType } from '@capgo/capacitor-native-biometric';
+import { LocalNotifications } from '@capacitor/local-notifications';
 
 window.RanahPrinter = Printer;
 const RanahSaveFile = registerPlugin('RanahSaveFile');
@@ -30,4 +31,20 @@ window.RanahSecurity = {
       ]
     });
   }
+};
+
+
+// Local reminders for installation and maintenance schedules.
+window.RanahNotifications = {
+  async checkPermissions() { return await LocalNotifications.checkPermissions(); },
+  async requestPermissions() { return await LocalNotifications.requestPermissions(); },
+  async schedule(id, title, body, at) {
+    return await LocalNotifications.schedule({ notifications: [{
+      id, title, body, schedule: { at }, smallIcon: 'ic_launcher'
+    }] });
+  },
+  async cancel(id) {
+    try { await LocalNotifications.cancel({ notifications: [{ id }] }); } catch (_) {}
+  },
+  async cancelAll() { return await LocalNotifications.cancelAll(); }
 };
