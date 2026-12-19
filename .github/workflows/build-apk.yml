@@ -1,8 +1,8 @@
-# RANAH CCTV APK build workflow — roadmap release v1.0.3.5
+# RANAH CCTV APK build workflow — roadmap release v1.0.3.6
 name: Build APK Android Offline
 
 env:
-  APP_VERSION: 1.0.3.5
+  APP_VERSION: 1.0.3.6
 
 on:
   workflow_dispatch:
@@ -91,7 +91,19 @@ jobs:
           check(api.calcProjectVat(90000, true, 12, 11/12).total, 99900, 'PPN dihitung setelah diskon');
           check(api.projectRevenue({vatEnabled:true,basePrice:100000,price:111000}), 100000, 'Omzet tidak memasukkan PPN');
           check(api.projectRevenue({vatEnabled:false,price:100000}), 100000, 'Kompatibilitas proyek tanpa PPN');
-          console.log('Seluruh pengujian PPN lulus.');
+          const auditMatch = html.match(/function auditFinanceData\\(data\\)\\{[\\s\\S]*?\\n\\}/);
+          if (!auditMatch) throw new Error('Audit keuangan tidak ditemukan');
+          const payableMatch = html.match(/function payablePaid\\(x\\)\\{[^}]*\\}/);
+          const auditApi = vm.runInNewContext("function num(v){return Math.max(0,Number(v)||0)}\\nfunction rup(v){return String(v)}\\n" + match[0] + "\\n" + payableMatch[0] + "\\n" + auditMatch[0] + ";({auditFinanceData})");
+          const clean = {projects:[{id:'p1',projectNo:'RCC-1',price:111000,basePrice:100000,vatEnabled:true,vatRate:12,vatDppFactor:11/12,vatAmount:11000,vatDpp:91667,paid:50000}],payments:[{id:'pay1',projectId:'p1',amount:50000}],payables:[{supplier:'Supplier A',amount:20000,payments:[{amount:5000}]}]};
+          check(auditApi.auditFinanceData(clean), [], 'Data keuangan konsisten');
+          const mismatch = JSON.parse(JSON.stringify(clean)); mismatch.projects[0].paid = 60000;
+          check(auditApi.auditFinanceData(mismatch).some(x=>x.includes('tidak cocok dengan riwayat pembayaran')), true, 'Ketidaksesuaian pembayaran terdeteksi');
+          const overpaid = JSON.parse(JSON.stringify(clean)); overpaid.projects[0].paid = 120000;
+          check(auditApi.auditFinanceData(overpaid).some(x=>x.includes('melebihi nilai proyek')), true, 'Pembayaran melebihi nilai proyek terdeteksi');
+          const badVat = JSON.parse(JSON.stringify(clean)); badVat.projects[0].price = 112000;
+          check(auditApi.auditFinanceData(badVat).some(x=>x.includes('perhitungan PPN')), true, 'Total PPN tidak cocok terdeteksi');
+          console.log('Seluruh pengujian PPN dan audit keuangan lulus.');
           NODE
 
       - name: Siapkan aset aplikasi offline dan jembatan cetak
@@ -385,7 +397,7 @@ jobs:
           name: Ranah Project v${{ env.APP_VERSION }} (Build ${{ github.run_number }})
           body: |
             APK Android RANAH CCTV PROJECT SYSTEM.
-            v1.0.3.5 — Penyempurnaan PPN: tarif 0% dapat digunakan tanpa berubah otomatis menjadi 12%, DPP dan pembulatan diuji otomatis, diskon tetap menjadi dasar hitung PPN, serta omzet dan margin laba dihitung tanpa PPN. Pengujian regresi PPN dijalankan sebelum build APK.
+            v1.0.3.6 — Audit keuangan: dashboard hanya menghitung proyek proses/selesai; audit mencocokkan pembayaran pelanggan dengan saldo proyek, mendeteksi kelebihan bayar, memvalidasi total PPN/DPP tersimpan dan pembayaran hutang supplier. Pengujian regresi otomatis dijalankan sebelum build APK.
             Dibangun otomatis dari branch main.
             Tipe: Debug APK untuk instalasi dan uji coba Android.
           files: android/app/build/outputs/apk/debug/Ranah Project v${{ env.APP_VERSION }}.apk
