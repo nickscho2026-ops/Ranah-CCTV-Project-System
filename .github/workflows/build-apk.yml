@@ -1,8 +1,8 @@
-# RANAH CCTV APK build workflow — roadmap release v1.0.3.4
+# RANAH CCTV APK build workflow — roadmap release v1.0.3.5
 name: Build APK Android Offline
 
 env:
-  APP_VERSION: 1.0.3.4
+  APP_VERSION: 1.0.3.5
 
 on:
   workflow_dispatch:
@@ -69,6 +69,30 @@ jobs:
           print('Komponen inti dan aset wajib ditemukan.')
           PY
           node --check /tmp/ranah-inline.js
+
+      - name: Uji perhitungan PPN dan omzet tanpa PPN
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const vm = require('vm');
+          const assert = require('assert');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const match = html.match(/function vatRateValue\\(value\\)\\{[\\s\\S]*?\\}\\nfunction calcProjectVat\\(base,enabled,rate,factor\\)\\{[\\s\\S]*?\\}\\nfunction projectRevenue\\(p\\)\\{[\\s\\S]*?\\}/);
+          if (!match) throw new Error('Fungsi PPN tidak ditemukan untuk diuji');
+          const api = vm.runInNewContext("function num(v){return Math.max(0,Number(v)||0)}\\n" + match[0] + ";({vatRateValue,calcProjectVat,projectRevenue})");
+          const check = (actual, expected, label) => {
+            assert.strictEqual(JSON.stringify(actual), JSON.stringify(expected), label);
+            console.log('LULUS:', label);
+          };
+          check(api.calcProjectVat(100000, false, 12, 11/12), {base:100000,dpp:0,amount:0,total:100000}, 'PPN tidak dikenakan');
+          check(api.calcProjectVat(100000, true, 12, 11/12), {base:100000,dpp:91667,amount:11000,total:111000}, 'Tarif 12% dengan DPP 11/12');
+          check(api.calcProjectVat(100000, true, 12, 1), {base:100000,dpp:100000,amount:12000,total:112000}, 'DPP penuh');
+          check(api.calcProjectVat(100000, true, 0, 11/12), {base:100000,dpp:91667,amount:0,total:100000}, 'Tarif nol persen');
+          check(api.calcProjectVat(90000, true, 12, 11/12).total, 99900, 'PPN dihitung setelah diskon');
+          check(api.projectRevenue({vatEnabled:true,basePrice:100000,price:111000}), 100000, 'Omzet tidak memasukkan PPN');
+          check(api.projectRevenue({vatEnabled:false,price:100000}), 100000, 'Kompatibilitas proyek tanpa PPN');
+          console.log('Seluruh pengujian PPN lulus.');
+          NODE
 
       - name: Siapkan aset aplikasi offline dan jembatan cetak
         run: |
