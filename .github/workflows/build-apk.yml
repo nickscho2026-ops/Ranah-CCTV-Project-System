@@ -385,7 +385,7 @@ jobs:
           name: Ranah Project v${{ env.APP_VERSION }} (Build ${{ github.run_number }})
           body: |
             APK Android RANAH CCTV PROJECT SYSTEM.
-            v1.0.3.4 — Fitur PPN pada RAB dan proyek, pilihan tarif 12% dengan DPP 11/12 untuk barang/jasa nonmewah atau DPP penuh, rincian DPP dan PPN pada invoice, serta perhitungan pembayaran dari total termasuk PPN. Laporan omzet dan laba tidak memasukkan PPN sebagai pendapatan.
+            v1.0.3.5 — Penyempurnaan PPN: tarif 0% dapat digunakan tanpa berubah otomatis menjadi 12%, DPP dan pembulatan diuji otomatis, diskon tetap menjadi dasar hitung PPN, serta omzet dan margin laba dihitung tanpa PPN. Pengujian regresi PPN dijalankan sebelum build APK.
             Dibangun otomatis dari branch main.
             Tipe: Debug APK untuk instalasi dan uji coba Android.
           files: android/app/build/outputs/apk/debug/Ranah Project v${{ env.APP_VERSION }}.apk
