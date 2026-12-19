@@ -59,7 +59,7 @@ jobs:
           if not scripts:
               raise SystemExit('Tidak ditemukan JavaScript inline untuk divalidasi')
           Path('/tmp/ranah-inline.js').write_text('\\n;\\n'.join(scripts), encoding='utf-8')
-          required = ['function saveProject(', 'function savePayment(', 'function runDataAudit(', 'function restore(e)', 'function validateBackupData(']
+          required = ['function saveProject(', 'function savePayment(', 'function restore(e)', 'function calcProjectVat(', 'function projectRevenue(']
           missing = [name for name in required if name not in html]
           if missing:
               raise SystemExit('Komponen inti tidak ditemukan: ' + ', '.join(missing))
