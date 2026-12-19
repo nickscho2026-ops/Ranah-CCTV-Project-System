@@ -77,9 +77,9 @@ jobs:
           const vm = require('vm');
           const assert = require('assert');
           const html = fs.readFileSync('index.html', 'utf8');
-          const match = html.match(/function vatRateValue\\(value\\)\\{[\\s\\S]*?\\}\\nfunction calcProjectVat\\(base,enabled,rate,factor\\)\\{[\\s\\S]*?\\}\\nfunction projectRevenue\\(p\\)\\{[\\s\\S]*?\\}/);
+          const match = html.match(/function vatRateValue\(value\)\{[\s\S]*?\}\nfunction calcProjectVat\(base,enabled,rate,factor\)\{[\s\S]*?\}\nfunction projectRevenue\(p\)\{[\s\S]*?\}/);
           if (!match) throw new Error('Fungsi PPN tidak ditemukan untuk diuji');
-          const api = vm.runInNewContext("function num(v){return Math.max(0,Number(v)||0)}\\n" + match[0] + ";({vatRateValue,calcProjectVat,projectRevenue})");
+          const api = vm.runInNewContext("function num(v){return Math.max(0,Number(v)||0)}\n" + match[0] + ";({vatRateValue,calcProjectVat,projectRevenue})");
           const check = (actual, expected, label) => {
             assert.strictEqual(JSON.stringify(actual), JSON.stringify(expected), label);
             console.log('LULUS:', label);
