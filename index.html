@@ -431,7 +431,37 @@ async function runAutomaticBackup(force=false){
  }catch(e){console.error('Backup otomatis gagal',e);return false;}
 }
 async function backup(){let data=JSON.stringify({format:'ranah-backup',version:5,createdAt:new Date().toISOString(),products:db.products||[],projects:db.projects||[],payments:db.payments||[],stockMovements:db.stockMovements||[],customers:db.customers||[],payables:db.payables||[],cashTransactions:db.cashTransactions||[],schedules:db.schedules||[],lowStockThreshold:num(db.lowStockThreshold)},null,2),filename='backup-ranah-cctv-'+new Date().toISOString().slice(0,10)+'.json';try{if(window.RanahBackup&&window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()){await window.RanahBackup.exportJson(filename,data);alert('Backup berhasil disimpan.');return;}let blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}catch(err){console.error('Backup gagal:',err);alert('Backup gagal dibuat. Coba ulangi dan pastikan ruang penyimpanan tersedia.');}}
-function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.products)||!Array.isArray(d.projects))throw Error();if(confirm('Pulihkan backup? Data saat ini akan diganti.')){db={products:d.products,projects:d.projects,payments:d.payments||[],stockMovements:Array.isArray(d.stockMovements)?d.stockMovements:[],customers:Array.isArray(d.customers)?d.customers:[],payables:Array.isArray(d.payables)?d.payables:[],cashTransactions:Array.isArray(d.cashTransactions)?d.cashTransactions:[],schedules:Array.isArray(d.schedules)?d.schedules:[],lowStockThreshold:Number.isFinite(Number(d.lowStockThreshold))?Math.max(0,Number(d.lowStockThreshold)):2};save();show('dashboard');alert('Data berhasil dipulihkan.')}}catch(err){alert('File backup tidak valid.')}};r.readAsText(f)}
+async function exportPreRestoreBackup(){
+ const data=JSON.stringify({format:'ranah-backup',version:5,createdAt:new Date().toISOString(),products:db.products||[],projects:db.projects||[],payments:db.payments||[],stockMovements:db.stockMovements||[],customers:db.customers||[],payables:db.payables||[],cashTransactions:db.cashTransactions||[],schedules:db.schedules||[],lowStockThreshold:num(db.lowStockThreshold)},null,2);
+ const filename='ranah-cctv-sebelum-restore-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+ if(window.RanahBackup&&window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()){
+  await window.RanahBackup.exportJson(filename,data);return true;
+ }
+ const blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);return true;
+}
+function validateBackupData(d){
+ if(!d||typeof d!=='object'||!Array.isArray(d.products)||!Array.isArray(d.projects))return false;
+ return ['payments','stockMovements','customers','payables','cashTransactions','schedules'].every(k=>d[k]===undefined||Array.isArray(d[k]));
+}
+function restore(e){
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ if(f.size>50*1024*1024){alert('File backup terlalu besar (maksimal 50 MB).');e.target.value='';return;}
+ const r=new FileReader();
+ r.onload=async()=>{
+  try{
+   const d=JSON.parse(r.result);
+   if(!validateBackupData(d))throw Error('Struktur backup tidak sesuai');
+   if(!confirm('Pulihkan backup ini? Data saat ini akan diganti. Aplikasi akan membuat salinan data saat ini terlebih dahulu.'))return;
+   try{await exportPreRestoreBackup();}catch(err){console.error('Backup sebelum restore gagal',err);alert('Pemulihan dibatalkan. Backup data saat ini gagal dibuat, jadi data lama tetap aman.');return;}
+   db={products:d.products,projects:d.projects,payments:d.payments||[],stockMovements:d.stockMovements||[],customers:d.customers||[],payables:d.payables||[],cashTransactions:d.cashTransactions||[],schedules:d.schedules||[],lowStockThreshold:Number.isFinite(Number(d.lowStockThreshold))?Math.max(0,Number(d.lowStockThreshold)):2};
+   save();show('dashboard');alert('Data berhasil dipulihkan. Salinan data sebelum pemulihan juga sudah dibuat.');
+  }catch(err){console.error('Backup tidak valid',err);alert('File backup tidak valid atau strukturnya rusak. Data saat ini tidak diubah.');}
+  finally{e.target.value='';}
+ };
+ r.onerror=()=>{alert('File backup tidak dapat dibaca. Data saat ini tidak diubah.');e.target.value='';};
+ r.readAsText(f);
+}
 function openModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.add('show')}
 function closeModal(){document.getElementById('modal').classList.remove('show')}
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
