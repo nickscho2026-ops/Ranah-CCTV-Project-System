@@ -1,8 +1,8 @@
-# RANAH CCTV APK build workflow — roadmap release v1.0.2.6
+# RANAH CCTV APK build workflow — roadmap release v1.0.2.7
 name: Build APK Android Offline
 
 env:
-  APP_VERSION: 1.0.2.6
+  APP_VERSION: 1.0.2.7
 
 on:
   workflow_dispatch:
@@ -340,7 +340,7 @@ jobs:
           name: Ranah Project v${{ env.APP_VERSION }} (Build ${{ github.run_number }})
           body: |
             APK Android untuk RANAH CCTV PROJECT SYSTEM.
-            v1.0.2.6 — Penyempurnaan stok otomatis: stok keluar saat proyek dimulai, penyesuaian stok saat RAB diubah, stok kembali saat proyek dibatalkan/dikembalikan ke penawaran, pembelian menambah stok dan mencatat kas keluar, serta riwayat pergerakan stok dan peringatan stok menipis.
+            v1.0.2.7 — Database pelanggan: tambah, edit, pencarian, profil pelanggan, ringkasan total proyek/transaksi/pembayaran/piutang, dan sinkronisasi data pelanggan dengan proyek. Data pelanggan tersimpan lokal dan termasuk dalam backup/restore.
             Dibangun otomatis dari branch main.
             Tipe: Debug APK untuk instalasi dan uji coba Android.
           files: android/app/build/outputs/apk/debug/Ranah Project v${{ env.APP_VERSION }}.apk
