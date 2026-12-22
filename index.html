@@ -156,6 +156,32 @@ html[data-theme="dark"] .invoiceCustomer span,html[data-theme="dark"] .invoiceBr
 .palette-swatch:active{transform:scale(.9)}
 .palette-swatch:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media(min-width:600px){.color-palette{grid-template-columns:repeat(10,minmax(0,1fr))}}
+
+/* RAB Mobile UI Refresh v1.0.4.8 — visual-only, calculations and data untouched */
+@media(max-width:620px){
+  #view>.grid2{gap:14px!important}
+  #view>.grid2>.panel{border:1px solid #d8e4f2;border-radius:18px;padding:16px 14px;box-shadow:0 8px 24px rgba(16,39,70,.07)}
+  #view>.grid2>.panel h3{font-size:16px;line-height:1.35;margin:2px 0 14px;color:var(--navy)}
+  #view>.grid2>.panel .field{margin-bottom:11px}
+  #view>.grid2>.panel .field label{display:block;margin-bottom:6px;font-size:12px;font-weight:750;color:#53657d}
+  #view>.grid2>.panel .field input:not([type=checkbox]),#view>.grid2>.panel .field select,#view>.grid2>.panel .field textarea{
+    min-height:44px;border:1px solid #cfdaea;border-radius:11px;background:#fbfdff;padding:11px 12px;font-size:14px;color:#182b45
+  }
+  #view>.grid2>.panel .field input:focus,#view>.grid2>.panel .field select:focus{outline:2px solid #9bc5ff;border-color:#2878e5}
+  #rabItems{display:grid;gap:9px}
+  #rabItems>.formgrid{margin:0!important;padding:9px;background:#f4f8fd;border:1px solid #e0e9f4;border-radius:13px;align-items:center}
+  #rabItems .field select,#rabItems .field input{min-height:42px;border-radius:9px;background:#fff}
+  #rabItems .btn{height:40px;min-width:32px;border-radius:10px}
+  #rabSummary{background:linear-gradient(180deg,#f7faff,#fff);border:1px solid #dce8f6;border-radius:14px;padding:12px}
+  #rabSummary .tablewrap{border-radius:10px;overflow-x:auto}
+  #rabSummary table{border-collapse:separate;border-spacing:0}
+  #rabSummary th{background:#eaf2fc;color:#304c70;font-weight:750}
+  #rabSummary td,#rabSummary th{border-bottom:1px solid #e3ebf5}
+  #rabSummary h2{margin:14px 0 4px;color:#1456a0;font-size:26px;letter-spacing:-.5px}
+  #view>.grid2>.panel>.btn{min-height:48px;border-radius:12px;font-weight:750;font-size:14px}
+  #view>.grid2>.panel .btn.secondary{min-height:44px;border-radius:11px}
+}
+
 </style></head><body><div class="app"><aside class="side" id="sidebar"><div class="brand"><div class="logo">📹</div><div><b>Ranah Project Management System</b><small>By Ranah CCTV Bukittinggi</small></div></div><nav class="nav" id="nav">
 <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="produk">▣ &nbsp; Database Produk</button><button data-page="stok">▤ &nbsp; Stok Barang</button><button data-page="pelanggan">♙ &nbsp; Database Pelanggan</button><button data-page="keuangan">▤ &nbsp; Hutang & Piutang</button><button data-page="kas">▣ &nbsp; Kas Masuk & Keluar</button><button data-page="rab">▤ &nbsp; Kalkulator RAB</button><button data-page="proyek">▰ &nbsp; Proyek</button><button data-page="dokumen">▧ &nbsp; Penawaran & Invoice</button><button data-page="laporan">▥ &nbsp; Laporan Keuntungan</button><button data-page="backup">⚙ &nbsp; Pengaturan & Backup</button></nav></aside><main class="main"><header class="top"><div><button class="mobilemenu" onclick="toggleMenu()">☰</button><strong id="topTitle">Dashboard</strong></div><span>Admin · Ranah CCTV Bukittinggi</span></header><section class="content" id="view"></section></main></div>
 <div class="app-lock" id="appLock"><div class="app-lock-card"><div class="app-lock-mark">📹</div><h2>Ranah Project Management System</h2><small>By Ranah CCTV Bukittinggi</small><p id="appLockMessage">Verifikasi keamanan untuk membuka aplikasi.</p><button class="btn" id="appUnlockButton" onclick="authenticateApp()">Buka dengan Biometrik</button></div></div><div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle"></h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
