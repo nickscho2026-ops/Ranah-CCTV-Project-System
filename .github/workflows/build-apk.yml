@@ -1,8 +1,8 @@
-# RANAH CCTV APK build workflow — Dashboard navigation update v1.0.5.4
+# RANAH CCTV APK build workflow — Transaksi Cepat Paket Terima Jadi v1.0.5.5
 name: Build APK Android Offline
 
 env:
-  APP_VERSION: 1.0.5.4
+  APP_VERSION: 1.0.5.5
 
 on:
   workflow_dispatch:
