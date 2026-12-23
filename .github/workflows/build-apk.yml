@@ -1,8 +1,8 @@
-# RANAH CCTV APK build workflow — mobile RAB UI v1.0.4.8
+# RANAH CCTV APK build workflow — mobile stock cards UI v1.0.4.9
 name: Build APK Android Offline
 
 env:
-  APP_VERSION: 1.0.4.8
+  APP_VERSION: 1.0.4.9
 
 on:
   workflow_dispatch:
