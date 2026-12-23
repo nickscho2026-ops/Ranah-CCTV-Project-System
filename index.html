@@ -392,6 +392,23 @@ select,.field select{appearance:auto!important;-webkit-appearance:menulist!impor
  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
 }
 #view #rVatEnabled:focus-visible{outline:2px solid #9aa7b0!important;outline-offset:3px}
+
+/* Dropdown compact — kembali ke ukuran kecil seperti tampilan sebelumnya */
+select,.field select{
+  appearance:auto!important;
+  -webkit-appearance:menulist!important;
+  height:34px!important;
+  min-height:34px!important;
+  padding:5px 8px!important;
+  border:1px solid #cfd6dd!important;
+  border-radius:6px!important;
+  background:#fff!important;
+  color:#273640!important;
+  box-shadow:none!important;
+  font-size:13px!important;
+  line-height:1.2!important;
+}
+
 </style></head><body><div class="app"><aside class="side" id="sidebar"><div class="brand"><div class="logo">📹</div><div><b>Ranah Project Management System</b><small>By Ranah CCTV Bukittinggi</small></div></div><nav class="nav" id="nav">
 <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="produk">▣ &nbsp; Database Produk</button><button data-page="stok">▤ &nbsp; Stok Barang</button><button data-page="pelanggan">♙ &nbsp; Database Pelanggan</button><button data-page="keuangan">▤ &nbsp; Hutang & Piutang</button><button data-page="kas">▣ &nbsp; Kas Masuk & Keluar</button><button data-page="rab">▤ &nbsp; Kalkulator RAB</button><button data-page="proyek">▰ &nbsp; Proyek</button><button data-page="dokumen">▧ &nbsp; Penawaran & Invoice</button><button data-page="laporan">▥ &nbsp; Laporan Keuntungan</button><button data-page="backup">⚙ &nbsp; Pengaturan & Backup</button></nav></aside><main class="main"><header class="top"><div><button class="mobilemenu" onclick="toggleMenu()">☰</button><strong id="topTitle">Dashboard</strong></div><span>Admin · Ranah CCTV Bukittinggi</span></header><section class="content" id="view"></section></main></div>
 <div class="app-lock" id="appLock"><div class="app-lock-card"><div class="app-lock-mark">📹</div><h2>Ranah Project Management System</h2><small>By Ranah CCTV Bukittinggi</small><p id="appLockMessage">Verifikasi keamanan untuk membuka aplikasi.</p><button class="btn" id="appUnlockButton" onclick="authenticateApp()">Buka dengan Biometrik</button></div></div><div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle"></h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
