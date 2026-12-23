@@ -412,6 +412,20 @@ select,.field select{
 </style></head><body><div class="app"><aside class="side" id="sidebar"><div class="brand"><div class="logo">📹</div><div><b>Ranah Project Management System</b><small>By Ranah CCTV Bukittinggi</small></div></div><nav class="nav" id="nav">
 <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="produk">▣ &nbsp; Database Produk</button><button data-page="stok">▤ &nbsp; Stok Barang</button><button data-page="pelanggan">♙ &nbsp; Database Pelanggan</button><button data-page="keuangan">▤ &nbsp; Hutang & Piutang</button><button data-page="kas">▣ &nbsp; Kas Masuk & Keluar</button><button data-page="rab">▤ &nbsp; Kalkulator RAB</button><button data-page="proyek">▰ &nbsp; Proyek</button><button data-page="dokumen">▧ &nbsp; Penawaran & Invoice</button><button data-page="laporan">▥ &nbsp; Laporan Keuntungan</button><button data-page="backup">⚙ &nbsp; Pengaturan & Backup</button></nav></aside><main class="main"><header class="top"><div><button class="mobilemenu" onclick="toggleMenu()">☰</button><strong id="topTitle">Dashboard</strong></div><span>Admin · Ranah CCTV Bukittinggi</span></header><section class="content" id="view"></section></main></div>
 <div class="app-lock" id="appLock"><div class="app-lock-card"><div class="app-lock-mark">📹</div><h2>Ranah Project Management System</h2><small>By Ranah CCTV Bukittinggi</small><p id="appLockMessage">Verifikasi keamanan untuk membuka aplikasi.</p><button class="btn" id="appUnlockButton" onclick="authenticateApp()">Buka dengan Biometrik</button></div></div><div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle"></h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+/* Early startup diagnostics: catch errors before the main app finishes booting. */
+(function(){
+ function showBootError(message){
+  try{
+   var view=document.getElementById('view');
+   if(!view)return;
+   view.innerHTML='<div class="panel" style="margin:12px 0"><h3>Aplikasi mengalami kendala saat dibuka</h3><p class="muted">Dashboard belum berhasil dimuat. Data lokal tidak dihapus. Silakan kirim kode berikut ke dukungan: <strong>'+String(message||'startup-error').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})+'</strong></p></div>';
+  }catch(ignore){}
+ }
+ window.addEventListener('error',function(e){showBootError(e.message||('script-error-'+(e.lineno||'')));});
+ window.addEventListener('unhandledrejection',function(e){var r=e.reason;showBootError(r&&r.message?r.message:'startup-rejection');});
+})();
+</script>
 <script src="./printer.js"></script><script>
 const THEME_KEY='ranahDisplayTheme_v1';
 const THEME_NAMES={modernNavy:'Modern Navy',darkPro:'Dark Pro',minimalClean:'Minimal Clean',glassBlue:'Glass Blue',corporateBlue:'Corporate Blue',ocean:'Ocean Blue',dark:'Dark Mode',emerald:'Emerald',purple:'Purple',rose:'Rose',red:'Ruby Red',orange:'Sunset Orange',amber:'Amber',lime:'Lime',teal:'Teal',cyan:'Cyan',indigo:'Indigo',slate:'Slate',custom:'Warna Pilihan'};
