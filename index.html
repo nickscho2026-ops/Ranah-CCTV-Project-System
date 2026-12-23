@@ -268,6 +268,88 @@ th{background:#f2f6fb}
  .side{box-shadow:12px 0 35px rgba(5,18,35,.25)}
  .doc{padding:14px}
 }
+
+/* Mobile-first UI system v1.0.5.3 — seluruh halaman */
+@media(max-width:620px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-size:14px;line-height:1.45;overflow-x:hidden}
+  .app{display:block;width:100%;min-height:100dvh}
+  .main{width:100%;min-width:0}
+  .top{height:58px;min-height:58px;padding:0 12px;gap:8px;position:sticky;top:0;z-index:15;box-shadow:0 2px 10px #10233b0b}
+  .top strong{font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mobilemenu{width:42px;height:42px;min-width:42px;margin:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--pale);font-size:19px}
+  .side{left:-270px;top:0;bottom:0;width:min(270px,84vw);padding:16px 12px;overflow-y:auto;overscroll-behavior:contain;box-shadow:12px 0 35px #07152b30;z-index:30}
+  .side.open{left:0}
+  .nav{gap:4px;padding-bottom:20px}
+  .nav button{min-height:44px;padding:11px 12px;border-radius:11px;font-size:14px}
+  .content{width:100%;max-width:none;padding:13px 12px 28px;margin:0}
+  .pagehead{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin:3px 0 15px}
+  .pagehead h1{font-size:20px;line-height:1.25;letter-spacing:-.35px}
+  .pagehead p{font-size:13px;line-height:1.4;margin:4px 0 0}
+  .pagehead .actions{width:100%}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:13px}
+  .stat,.panel,.card{min-width:0;border-radius:14px;padding:13px}
+  .stat{box-shadow:0 2px 8px #172b4508}
+  .stat small{font-size:10px;line-height:1.3;letter-spacing:.02em}
+  .stat strong{font-size:clamp(15px,4.3vw,19px);line-height:1.25;margin-top:6px;overflow-wrap:anywhere}
+  .stat .hint{font-size:10px;line-height:1.35}
+  .grid2{grid-template-columns:minmax(0,1fr);gap:11px}
+  .panel{margin-bottom:11px}
+  .panel h3{font-size:15px;line-height:1.3;margin:0 0 10px}
+  .panel p{line-height:1.45}
+  .formgrid{grid-template-columns:minmax(0,1fr);gap:11px}
+  .field{min-width:0;gap:5px}
+  .field.full{grid-column:auto}
+  .field label{font-size:12px}
+  .field input,.field select,.field textarea,input,select,textarea{font-size:16px;min-height:43px;max-width:100%;border-radius:10px}
+  .field input,.field select,.field textarea{padding:11px 12px}
+  .field textarea{min-height:84px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px}
+  .actions>.btn{flex:1 1 auto;min-height:42px}
+  .btn{min-height:42px;padding:10px 13px;border-radius:10px;font-size:13px}
+  .btn.small{min-height:36px;padding:8px 10px}
+  .tablewrap,.products-tablewrap{max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-radius:10px;overscroll-behavior-x:contain}
+  table{min-width:560px}
+  th,td{padding:9px 8px;font-size:12px;white-space:normal}
+  th{position:static}
+  .empty{padding:20px 12px}
+  .modal{align-items:flex-end;padding:0;z-index:50}
+  .dialog{width:100%;max-width:none;max-height:92dvh;padding:16px 13px calc(18px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;overflow-y:auto}
+  .dialoghead{position:sticky;top:-16px;background:white;padding:10px 0 12px;margin:0 0 12px;z-index:2}
+  .dialoghead h2{font-size:17px}
+  .close{min-width:40px;min-height:40px}
+  .doc{padding:13px;border-radius:12px}
+  .docitems{margin:12px 0}
+  .docitem{grid-template-columns:minmax(0,1fr) minmax(88px,auto);gap:7px;padding:9px 8px;font-size:11px}
+  .docitem>strong{font-size:11px}
+  .invoiceTop{gap:10px}
+  .invoiceBrand h2{font-size:18px}
+  .invoiceMeta{font-size:11px}
+  .invoiceCustomer{gap:10px;margin:12px 0}
+  .invoiceTotals{width:100%;margin:12px 0}
+  .invoiceSign{gap:10px;margin:14px 0}
+  .signSpace{height:38px}
+  #docArea>.actions{display:grid;grid-template-columns:1fr}
+  #docArea>.actions .btn{width:100%}
+  .pill{white-space:normal;line-height:1.3}
+  .bar{height:8px}
+  img,canvas,svg{max-width:100%}
+}
+@media(min-width:621px) and (max-width:850px){
+  .content{padding:16px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:1fr}
+  .side{width:205px}
+}
+@media(max-width:380px){
+  .content{padding:10px}
+  .stats{gap:7px}
+  .stat{padding:10px}
+  .stat strong{font-size:15px}
+  .panel{padding:11px}
+  .actions>.btn{flex-basis:100%}
+}
+
 </style></head><body><div class="app"><aside class="side" id="sidebar"><div class="brand"><div class="logo">📹</div><div><b>Ranah Project Management System</b><small>By Ranah CCTV Bukittinggi</small></div></div><nav class="nav" id="nav">
 <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="produk">▣ &nbsp; Database Produk</button><button data-page="stok">▤ &nbsp; Stok Barang</button><button data-page="pelanggan">♙ &nbsp; Database Pelanggan</button><button data-page="keuangan">▤ &nbsp; Hutang & Piutang</button><button data-page="kas">▣ &nbsp; Kas Masuk & Keluar</button><button data-page="rab">▤ &nbsp; Kalkulator RAB</button><button data-page="proyek">▰ &nbsp; Proyek</button><button data-page="dokumen">▧ &nbsp; Penawaran & Invoice</button><button data-page="laporan">▥ &nbsp; Laporan Keuntungan</button><button data-page="backup">⚙ &nbsp; Pengaturan & Backup</button></nav></aside><main class="main"><header class="top"><div><button class="mobilemenu" onclick="toggleMenu()">☰</button><strong id="topTitle">Dashboard</strong></div><span>Admin · Ranah CCTV Bukittinggi</span></header><section class="content" id="view"></section></main></div>
 <div class="app-lock" id="appLock"><div class="app-lock-card"><div class="app-lock-mark">📹</div><h2>Ranah Project Management System</h2><small>By Ranah CCTV Bukittinggi</small><p id="appLockMessage">Verifikasi keamanan untuk membuka aplikasi.</p><button class="btn" id="appUnlockButton" onclick="authenticateApp()">Buka dengan Biometrik</button></div></div><div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle"></h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
