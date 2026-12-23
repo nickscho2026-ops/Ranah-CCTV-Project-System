@@ -268,6 +268,28 @@ th{background:#f2f6fb}
  .side{box-shadow:12px 0 35px rgba(5,18,35,.25)}
  .doc{padding:14px}
 }
+
+  /* RAB checkbox minimalis — hanya untuk opsi PPN di Kalkulator RAB */
+  #view #rVatEnabled{
+    width:15px!important;
+    height:15px!important;
+    min-height:15px!important;
+    margin:0 7px 0 0!important;
+    padding:0!important;
+    accent-color:#64748b;
+    vertical-align:middle;
+    box-shadow:none!important;
+    border-radius:3px;
+  }
+  #view .field label:has(#rVatEnabled){
+    display:flex;
+    align-items:center;
+    gap:0;
+    font-weight:600;
+    color:#465568;
+    cursor:pointer;
+  }
+
 </style></head><body><div class="app"><aside class="side" id="sidebar"><div class="brand"><div class="logo">📹</div><div><b>Ranah Project Management System</b><small>By Ranah CCTV Bukittinggi</small></div></div><nav class="nav" id="nav">
 <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="produk">▣ &nbsp; Database Produk</button><button data-page="stok">▤ &nbsp; Stok Barang</button><button data-page="pelanggan">♙ &nbsp; Database Pelanggan</button><button data-page="keuangan">▤ &nbsp; Hutang & Piutang</button><button data-page="kas">▣ &nbsp; Kas Masuk & Keluar</button><button data-page="rab">▤ &nbsp; Kalkulator RAB</button><button data-page="proyek">▰ &nbsp; Proyek</button><button data-page="dokumen">▧ &nbsp; Penawaran & Invoice</button><button data-page="laporan">▥ &nbsp; Laporan Keuntungan</button><button data-page="backup">⚙ &nbsp; Pengaturan & Backup</button></nav></aside><main class="main"><header class="top"><div><button class="mobilemenu" onclick="toggleMenu()">☰</button><strong id="topTitle">Dashboard</strong></div><span>Admin · Ranah CCTV Bukittinggi</span></header><section class="content" id="view"></section></main></div>
 <div class="app-lock" id="appLock"><div class="app-lock-card"><div class="app-lock-mark">📹</div><h2>Ranah Project Management System</h2><small>By Ranah CCTV Bukittinggi</small><p id="appLockMessage">Verifikasi keamanan untuk membuka aplikasi.</p><button class="btn" id="appUnlockButton" onclick="authenticateApp()">Buka dengan Biometrik</button></div></div><div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle"></h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
