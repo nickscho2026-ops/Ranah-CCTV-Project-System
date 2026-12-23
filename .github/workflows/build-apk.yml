@@ -1,8 +1,8 @@
-# RANAH CCTV APK build workflow — RAB checkbox polish and early startup diagnostics v1.0.5.8
+# RANAH CCTV APK build workflow — Simple settings theme selector v1.0.5.2
 name: Build APK Android Offline
 
 env:
-  APP_VERSION: 1.0.5.8
+  APP_VERSION: 1.0.5.2
 
 on:
   workflow_dispatch:
