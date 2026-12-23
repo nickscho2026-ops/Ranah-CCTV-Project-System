@@ -368,6 +368,30 @@ th,.docitemhead{background:#f0f2f4!important;color:#687783!important}
 .invoiceRule{background:#64727d!important}
 .field input,.field select,.field textarea,input[type=file]{border-color:#d5dce1!important}
 select,.field select{appearance:auto!important;-webkit-appearance:menulist!important;height:42px!important;min-height:42px!important;padding:8px 10px!important;border:1px solid #cfd6dc!important;border-radius:7px!important;background:#fff!important;color:#273640!important;box-shadow:none!important;font-size:15px!important;line-height:1.25!important}
+
+/* Checkbox Kalkulator RAB — minimal dan tenang */
+#view .field label:has(#rVatEnabled){
+ display:flex!important;align-items:center!important;gap:9px!important;
+ min-height:40px;padding:7px 10px!important;margin:0!important;
+ border:1px solid #e0e4e7;border-radius:8px;background:#fafbfc;
+ color:#35424b!important;font-size:14px!important;font-weight:600!important;
+}
+#view #rVatEnabled{
+ -webkit-appearance:none!important;appearance:none!important;
+ flex:0 0 18px!important;width:18px!important;height:18px!important;
+ min-width:18px!important;min-height:18px!important;margin:0!important;
+ padding:0!important;border:1.5px solid #aeb8bf!important;
+ border-radius:4px!important;background:#fff!important;box-shadow:none!important;
+ cursor:pointer;position:relative;
+}
+#view #rVatEnabled:checked{
+ background:#64727d!important;border-color:#64727d!important;
+}
+#view #rVatEnabled:checked::after{
+ content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;
+ border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+#view #rVatEnabled:focus-visible{outline:2px solid #9aa7b0!important;outline-offset:3px}
 </style></head><body><div class="app"><aside class="side" id="sidebar"><div class="brand"><div class="logo">📹</div><div><b>Ranah Project Management System</b><small>By Ranah CCTV Bukittinggi</small></div></div><nav class="nav" id="nav">
 <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="produk">▣ &nbsp; Database Produk</button><button data-page="stok">▤ &nbsp; Stok Barang</button><button data-page="pelanggan">♙ &nbsp; Database Pelanggan</button><button data-page="keuangan">▤ &nbsp; Hutang & Piutang</button><button data-page="kas">▣ &nbsp; Kas Masuk & Keluar</button><button data-page="rab">▤ &nbsp; Kalkulator RAB</button><button data-page="proyek">▰ &nbsp; Proyek</button><button data-page="dokumen">▧ &nbsp; Penawaran & Invoice</button><button data-page="laporan">▥ &nbsp; Laporan Keuntungan</button><button data-page="backup">⚙ &nbsp; Pengaturan & Backup</button></nav></aside><main class="main"><header class="top"><div><button class="mobilemenu" onclick="toggleMenu()">☰</button><strong id="topTitle">Dashboard</strong></div><span>Admin · Ranah CCTV Bukittinggi</span></header><section class="content" id="view"></section></main></div>
 <div class="app-lock" id="appLock"><div class="app-lock-card"><div class="app-lock-mark">📹</div><h2>Ranah Project Management System</h2><small>By Ranah CCTV Bukittinggi</small><p id="appLockMessage">Verifikasi keamanan untuk membuka aplikasi.</p><button class="btn" id="appUnlockButton" onclick="authenticateApp()">Buka dengan Biometrik</button></div></div><div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle"></h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
