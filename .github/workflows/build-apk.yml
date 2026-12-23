@@ -1,8 +1,8 @@
-# RANAH CCTV APK build workflow — Simple settings theme selector v1.0.5.3
+# RANAH CCTV APK build workflow — Simple settings theme selector v1.0.5.4
 name: Build APK Android Offline
 
 env:
-  APP_VERSION: 1.0.5.3
+  APP_VERSION: 1.0.5.4
 
 on:
   workflow_dispatch:
